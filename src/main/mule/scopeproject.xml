@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="04424865-b700-49ab-bff3-6412bc4af94f" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<db:config name="Database_Config" doc:name="Database Config" doc:id="09999f4b-65c8-43ee-9b82-2119fa238fbb" >
+		<db:my-sql-connection host="localhost" port="3306" user="root" password="root" />
+	</db:config>
+	<flow name="scopeprojectFlow" doc:id="c62725ae-df23-4cbb-a44b-fa53fd8ed78d" >
+		<http:listener doc:name="Listener" doc:id="b447b8dd-02e0-414f-874d-6cc35eb09220" config-ref="HTTP_Listener_config" path="/foreach"/>
+		<ee:transform doc:name="Transform Message" doc:id="9190a2b1-8b92-43e1-9219-449e3890bc06" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+[
+  {
+    "id": 1,
+    "name": "Abel Tesfaye",
+    "age": 20,
+    "grade": "A"
+  },
+  {
+    "id": 2,
+    "name": "Sara Ahmed",
+    "age": 22,
+    "grade": "B+"
+  },
+  {
+    "id": 3,
+    "name": "John Smith",
+    "age": 19,
+    "grade": "A-"
+  },
+  {
+    "id": 4,
+    "name": "Maria Garcia",
+    "age": 21,
+    "grade": "B"
+  },
+  {
+    "id": 5,
+    "name": "Li Wei",
+    "age": 23,
+    "grade": "A"
+  },
+  {
+    "id": 6,
+    "name": "Fatima Noor",
+    "age": 20,
+    "grade": "B+"
+  },
+  {
+    "id": 7,
+    "name": "David Kim",
+    "age": 22,
+    "grade": "A-"
+  },
+  {
+    "id": 8,
+    "name": "Elena Petrova",
+    "age": 21,
+    "grade": "B"
+  },
+  {
+    "id": 9,
+    "name": "Samuel Okoro",
+    "age": 24,
+    "grade": "A"
+  },
+  {
+    "id": 10,
+    "name": "Amina Hassan",
+    "age": 19,
+    "grade": "B+"
+  }
+]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<foreach doc:name="For Each" doc:id="20095df7-b3ad-41cd-ab34-792c94973b45" >
+			<logger level="INFO" doc:name="Logger" doc:id="6ff59f09-2539-4eb4-a7c2-44aaf4d16fce" message="#[payload]" />
+		</foreach>
+	</flow>
+	<flow name="scopeprojectFlow1" doc:id="1e138706-cf08-417c-bb36-931759c3826d" >
+		<http:listener doc:name="Listener" doc:id="c4954587-15e2-4fa5-9f73-5eef0dda0c12" config-ref="HTTP_Listener_config" path="/foreachanother"/>
+		<db:select doc:name="Select" doc:id="bcd193f0-0e3a-484c-bf5f-2df1cce4f697" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT * FROM craftsoft.products;]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="4167633d-b2d1-4661-91a4-6957d8e5ab8d" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<foreach doc:name="For Each" doc:id="4b515fea-974f-4bed-ae3d-9c13e9c518a1">
+			<logger level="INFO" doc:name="Logger" doc:id="c38acae9-f1bd-4ab7-afab-775119c911ec" message="#[payload]" />
+		</foreach>
+	</flow>
+	<flow name="scopeprojectFlow2" doc:id="5c892964-210d-44fb-afe6-d26ea7beaf8f" >
+		<http:listener doc:name="Listener" doc:id="dec59404-929b-46c1-b5e5-6dce8eea92a3" config-ref="HTTP_Listener_config" path="/bulkforeach"/>
+		<db:select doc:name="Select" doc:id="f55c761c-26ca-4444-9d83-ee112b9eddbd" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT * FROM craftsoft.products;]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="8da7a559-f0f0-4abd-9c35-e5b7daefd7a9" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<foreach doc:name="For Each" doc:id="a08776e6-3535-486d-8974-b28ccc0b5df2" >
+			<db:insert doc:name="Insert" doc:id="dfda32da-df98-4688-930f-a0c7c871b462" config-ref="Database_Config" >
+				<db:sql ><![CDATA[insert into craftsoft.product_backup values (:id, :name, :description, :price, :stock_quantity, :category, :created_at, :updated_at)]]></db:sql>
+				<db:input-parameters ><![CDATA[#[{
+	id: payload.id,
+	name: payload.name,
+	description: payload.description,
+	price: payload.price,
+	stock_quantity: payload.stock_quantity,
+	category: payload.category,
+	created_at: payload.created_at,
+	updated_at: payload.updated_at
+}]]]></db:input-parameters>
+			</db:insert>
+		</foreach>
+	</flow>
+	<flow name="scopeprojectFlow3" doc:id="a2260e5a-d6b3-4757-814d-4d3ff82e11a1" >
+		<http:listener doc:name="Listener" doc:id="dc82c961-d9de-4845-b6d4-ef4956cbafdd" config-ref="HTTP_Listener_config" path="/parallelforeach"/>
+		<ee:transform doc:name="Transform Message" doc:id="42c659ab-8e3f-4ab8-91c1-d54a9c71c174" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+[
+  {
+    "id": 1,
+    "name": "Abel Tesfaye",
+    "age": 20,
+    "grade": "A"
+  },
+  {
+    "id": 2,
+    "name": "Sara Ahmed",
+    "age": 22,
+    "grade": "B+"
+  },
+  {
+    "id": 3,
+    "name": "John Smith",
+    "age": 19,
+    "grade": "A-"
+  },
+  {
+    "id": 4,
+    "name": "Maria Garcia",
+    "age": 21,
+    "grade": "B"
+  },
+  {
+    "id": 5,
+    "name": "Li Wei",
+    "age": 23,
+    "grade": "A"
+  },
+  {
+    "id": 6,
+    "name": "Fatima Noor",
+    "age": 20,
+    "grade": "B+"
+  },
+  {
+    "id": 7,
+    "name": "David Kim",
+    "age": 22,
+    "grade": "A-"
+  },
+  {
+    "id": 8,
+    "name": "Elena Petrova",
+    "age": 21,
+    "grade": "B"
+  },
+  {
+    "id": 9,
+    "name": "Samuel Okoro",
+    "age": 24,
+    "grade": "A"
+  },
+  {
+    "id": 10,
+    "name": "Amina Hassan",
+    "age": 19,
+    "grade": "B+"
+  }
+]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<parallel-foreach doc:name="Parallel For Each" doc:id="0a1bea2c-aa5c-42ce-a577-3ec8e69a15ee" >
+			<logger level="INFO" doc:name="Logger" doc:id="ef97e1f3-f457-4d5d-b629-1d7aa1648366" message="#[payload]" />
+		</parallel-foreach>
+	</flow>
+	<flow name="scopeprojectFlow4" doc:id="1115e1f0-e115-4c9a-821f-afffa6b7cf56" >
+		<http:listener doc:name="Listener" doc:id="aa324826-b225-4ebe-ae6f-ca127b72944e" config-ref="HTTP_Listener_config" path="/untilsuccessful"/>
+		<until-successful maxRetries="4" doc:name="Until Successful" doc:id="ced94439-d45c-4caa-b129-e1bad18badfb" millisBetweenRetries="30000">
+			<db:select doc:name="Select" doc:id="320b74fe-835e-4a93-a361-3729eb877871" config-ref="Database_Config">
+			<db:sql><![CDATA[SELECT * FROM craftsoft.product_backup;]]></db:sql>
+		</db:select>
+		</until-successful>
+		<ee:transform doc:name="Transform Message" doc:id="53dc2dd9-4fb6-47ac-ae3e-14ab13d38dd9" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+	<flow name="scopeprojectFlow5" doc:id="134558de-eaca-456e-a761-81517d22d918" >
+		<http:listener doc:name="Listener" doc:id="2ae632be-32bd-4153-8086-19e40352ca7a" config-ref="HTTP_Listener_config" path="/async"/>
+		<logger level="INFO" doc:name="Logger" doc:id="960fc61f-cc27-4203-b5c1-024b666056f1" message="Logger 1"/>
+		<async doc:name="Async" doc:id="c705402d-2d44-49b2-af26-55f53676a507" >
+			<logger level="INFO" doc:name="Logger" doc:id="36149e2e-aa1e-40bf-8a11-e2810eed9b0f" message='#[attributes.queryParams.age ++ "Logger 2"]' />
+		</async>
+		<logger level="INFO" doc:name="Logger" doc:id="78fbfaa5-ef4f-41a2-9400-67a73e930ee7" message="Logger 3" />
+		<logger level="INFO" doc:name="Logger" doc:id="d52ecb8a-350a-4c23-8c93-1814421945fe" message="Logger 4"/>
+		<logger level="INFO" doc:name="Logger" doc:id="efa8f23c-3b56-4257-b76c-d780946ac63f" message="Logger 5" />
+	</flow>
+</mule>
